@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CBT LEVEL 12 — TikTok Phone 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:system-ui,Segoe UI,Roboto;
+  color:white;
+}
+
+.scene{
+  perspective:1200px;
+}
+
+.phone{
+  width:320px;
+  height:640px;
+  border-radius:28px;
+  background:linear-gradient(145deg,#0a0a0a,#050505);
+  box-shadow:
+    0 0 0 6px #0af,
+    0 0 30px rgba(0,150,255,.6),
+    0 40px 80px rgba(0,0,0,.8);
+  transform:rotateX(8deg) rotateY(-12deg);
+  padding:12px;
+  position:relative;
+}
+
+.rim{
+  position:absolute;
+  inset:-6px;
+  border-radius:32px;
+  border:2px solid #00aaff;
+  box-shadow:0 0 25px rgba(0,150,255,.7);
+  pointer-events:none;
+}
+
+.screen{
+  width:100%;
+  height:100%;
+  background:#000;
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:16px;
+}
+
+.hook{
+  font-size:22px;
+  font-weight:800;
+  line-height:1.2;
+  animation:pop 0.6s ease;
+}
+
+.question{
+  font-size:16px;
+  margin-top:10px;
+}
+
+.option{
+  border:1px solid #333;
+  padding:10px;
+  border-radius:10px;
+  margin-top:8px;
+  animation:fadeUp .4s ease;
+}
+
+.cta{
+  border:2px solid #00aaff;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:800;
+  color:#00aaff;
+  animation:pulse 1.5s infinite;
+}
+
+.footer{
+  font-size:11px;
+  color:#666;
+  text-align:center;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+}
+
+@keyframes pop{
+  from{opacity:0;transform:scale(.9)}
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 rgba(0,170,255,.0)}
+  50%{box-shadow:0 0 20px rgba(0,170,255,.6)}
+  100%{box-shadow:0 0 0 rgba(0,170,255,.0)}
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="phone">
+    <div class="rim"></div>
+
+    <div class="screen" id="screen">
+      <div>
+        <div class="hook" id="hook"></div>
+        <div class="question" id="question"></div>
+
+        <div id="options"></div>
+      </div>
+
+      <div>
+        <div class="cta" id="cta"></div>
+        <div class="footer">CBTLearning • Level 12</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const hooks = [
+  "Ini bukan soal. Ini audit otakmu.",
+  "Orang pintar juga bisa salah.",
+  "Kalau kamu yakin, justru itu jebakan.",
+  "Bukan jawabannya, tapi caramu berpikir."
+];
+
+const questions = [
+  {
+    q:"Semua A adalah B. Semua B adalah C. Maka…",
+    o:["Semua A adalah C","Semua C adalah A","Sebagian A bukan C","Tidak bisa"]
+  },
+  {
+    q:"Jika P maka Q. Q salah. Maka…",
+    o:["P benar","P salah","Tak bisa","Q benar"]
+  },
+  {
+    q:"Semua dokter pintar. Budi pintar. Maka…",
+    o:["Budi dokter","Budi bukan dokter","Tak bisa","Budi sukses"]
+  }
+];
+
+const ctas = [
+  "🔓 Laporan lengkap ada di bio",
+  "👉 Audit otak lengkap di bio",
+  "📊 Versi PRO ada di bio",
+  "🧠 Buka analisis lengkap di bio"
+];
+
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+const h = rand(hooks);
+const q = rand(questions);
+const c = rand(ctas);
+
+document.getElementById("hook").innerText = h;
+document.getElementById("question").innerText = q.q;
+document.getElementById("cta").innerText = c;
+
+const optBox = document.getElementById("options");
+q.o.forEach((x,i)=>{
+  const d = document.createElement("div");
+  d.className="option";
+  d.innerText = String.fromCharCode(65+i)+". "+x;
+  optBox.appendChild(d);
+});
+</script>
+
+</body>
+</html>
